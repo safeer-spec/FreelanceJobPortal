@@ -1,6 +1,5 @@
 const jwt = require("jsonwebtoken");
 
-//to test admin is jenuine when the course added
 const authAdmin = (req, res, next) => {
   try {
     const { Admin_token } = req.cookies;

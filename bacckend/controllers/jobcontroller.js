@@ -3,7 +3,7 @@ const Application = require("../models/applicationmodel");
 const Admin = require("../models/adminmodel");
 const Notification = require("../models/notificationmodel");
 
-// keeps only the fields that were actually sent in the request body
+
 const pickUpdates = (body) => {
   const { title, description, budget, duration, skills, category, status, image } = body || {};
   const updates = { title, description, budget, duration, skills, category, status, image };
@@ -13,7 +13,7 @@ const pickUpdates = (body) => {
   return updates;
 };
 
-// CLIENT: post a new job (route protected by authClient -> req.client)
+
 const create = async (req, res) => {
   try {
     const { title, description, budget, duration, skills, category, image } = req.body || {};
@@ -29,10 +29,10 @@ const create = async (req, res) => {
       description,
       budget,
       duration,
-      skills, // array of strings, e.g. ["react", "node"]
+      skills, 
       category,
       image,
-      client: req.client, // set from the auth middleware, never from req.body
+      client: req.client,
     });
 
     const savedJob = await newJob.save();
@@ -53,7 +53,7 @@ const create = async (req, res) => {
   }
 };
 
-// PUBLIC / FREELANCER: list all open jobs
+
 const listJobs = async (req, res) => {
   try {
     const jobList = await jobDb
@@ -61,7 +61,7 @@ const listJobs = async (req, res) => {
         status: "open",
         $or: [{ moderationStatus: "approved" }, { moderationStatus: { $exists: false } }],
       })
-      .populate("client", "name") // adjust to your client model's fields
+      .populate("client", "name")
       .sort({ createdAt: -1 });
 
     res.status(200).json(jobList);
@@ -73,7 +73,7 @@ const listJobs = async (req, res) => {
   }
 };
 
-// CLIENT: list only the jobs this client posted
+
 const listMyJobs = async (req, res) => {
   try {
     const jobList = await jobDb.find({ client: req.client }).sort({ createdAt: -1 });
@@ -86,7 +86,7 @@ const listMyJobs = async (req, res) => {
   }
 };
 
-// ADMIN: list every job (all statuses) for moderation
+
 const adminListJobs = async (req, res) => {
   try {
     const jobList = await jobDb
@@ -103,7 +103,7 @@ const adminListJobs = async (req, res) => {
   }
 };
 
-// PUBLIC / FREELANCER: single job details
+
 const jobDetails = async (req, res) => {
   try {
     const { jobId } = req.params;
@@ -127,7 +127,7 @@ const jobDetails = async (req, res) => {
   }
 };
 
-// CLIENT: update own job
+
 const updateJob = async (req, res) => {
   try {
     const { jobId } = req.params;

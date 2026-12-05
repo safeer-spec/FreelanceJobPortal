@@ -15,16 +15,18 @@ export default function Header() {
     event.preventDefault();
 
     const searchTerm = query.trim();
-    navigate(searchTerm ? `/jobs?search=${encodeURIComponent(searchTerm)}` : "/jobs");
+    navigate(
+      searchTerm ? `/jobs?search=${encodeURIComponent(searchTerm)}` : "/jobs",
+    );
   };
 
-const handleDemo = () => {
-  window.open(
-    "https://www.youtube.com/watch?v=FQYTTMA90yg",
-    "_blank",
-    "noopener,noreferrer",
-  );
-};
+  const handleDemo = () => {
+    window.open(
+      "https://www.youtube.com/watch?v=FQYTTMA90yg",
+      "_blank",
+      "noopener,noreferrer",
+    );
+  };
   return (
     <div className="hp" id="Jobs">
       <main className="hp-hero">

@@ -13,17 +13,8 @@ const cartSchema = new mongoose.Schema({
         ref: "courses",
         required: true,
       },
-      price: {
-        type: Number,
-        required: true,
-      },
-    },
-  ],
-  totalprice: {
-    type: Number,
-    required: true,
-    default: 0,
-  },
+    }
+  ]
 });
 
 
