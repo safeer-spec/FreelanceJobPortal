@@ -8,7 +8,7 @@ export default function Header() {
   const [query, setQuery] = useState(() => searchParams.get("search") || "");
 
   const handleFindWork = () => {
-    navigate("/account");
+    navigate("/jobs");
   };
 
   const handleSearch = (event) => {
